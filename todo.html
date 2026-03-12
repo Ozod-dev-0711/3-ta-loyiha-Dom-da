@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo List</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: #222;
+    --text: #efefef;
+    --muted: #555;
+    --accent: #e8ff00;
+  }
+  [data-theme="light"] {
+    --bg: #f7f5f0;
+    --surface: #fff;
+    --surface2: #f0ede8;
+    --border: #e0ddd6;
+    --text: #111;
+    --muted: #aaa;
+    --accent: #111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .3s, color .3s;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+  }
+
+  .back { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .back:hover { color: var(--text); }
+  .page-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+  .theme-btn {
+    background: none; border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 14px; cursor: pointer; font-size: 12px; color: var(--muted);
+    font-family: 'Inter', sans-serif; transition: all .2s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--text); }
+
+  .container { max-width: 580px; margin: 0 auto; padding: 32px 24px; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-n {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  [data-theme="light"] .stat-n { color: #111; }
+
+  .stat-l { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+
+  .inp {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .inp::placeholder { color: var(--muted); }
+  .inp:focus { border-color: var(--accent); }
+
+  .sel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .add-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s;
+  }
+  [data-theme="light"] .add-btn { background: #111; color: #fff; }
+  .add-btn:hover { opacity: .85; }
+  .add-btn:active { transform: scale(.93); }
+
+  .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+
+  .flt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .flt.active, .flt:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+  [data-theme="light"] .flt.active, [data-theme="light"] .flt:hover { background: #111; color: #fff; border-color: #111; }
+
+  .clr-btn {
+    margin-left: auto;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .clr-btn:hover { border-color: #ff5555; color: #ff5555; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color .2s;
+    animation: fadeIn .2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .item:hover { border-color: var(--accent); }
+  [data-theme="light"] .item:hover { border-color: #111; }
+  .item.done { opacity: .5; }
+
+  .chk {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    transition: all .2s;
+    color: #000;
+  }
+  .done .chk { background: var(--accent); border-color: var(--accent); }
+  [data-theme="light"] .done .chk { background: #111; border-color: #111; color: #fff; }
+
+  .icontent { flex: 1; min-width: 0; }
+
+  .itxt {
+    font-size: 14px;
+    font-weight: 500;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+  .done .itxt { text-decoration: line-through; color: var(--muted); }
+
+  .imeta { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+
+  .pbadge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .ph { background: rgba(255, 80, 80, .15); color: #ff5555; }
+  .pm { background: rgba(255, 200, 0, .15); color: #ffbb00; }
+  .pl { background: rgba(100, 220, 100, .15); color: #55cc66; }
+
+  .idate { font-size: 11px; color: var(--muted); }
+
+  .del {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+  .del:hover { background: rgba(255, 80, 80, .1); color: #ff5555; }
+
+  .empty { text-align: center; padding: 64px 0; color: var(--muted); }
+  .empty .ei { font-size: 48px; margin-bottom: 12px; }
+  .empty p { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="back">← Orqaga</a>
+  <div class="page-title">Todo List</div>
+  <button class="theme-btn" onclick="toggleTheme()" id="tbtn">☀ Light</button>
+</header>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="s-all">0</div><div class="stat-l">Jami</div></div>
+    <div class="stat"><div class="stat-n" id="s-act">0</div><div class="stat-l">Faol</div></div>
+    <div class="stat"><div class="stat-n" id="s-dn">0</div><div class="stat-l">Bajarildi</div></div>
+  </div>
+
+  <div class="input-row">
+    <input type="text" class="inp" id="inp" placeholder="Yangi vazifa..." onkeydown="if(event.key==='Enter')add()">
+    <select class="sel" id="pri">
+      <option value="high">🔴 Yuqori</option>
+      <option value="medium" selected>🟡 O'rta</option>
+      <option value="low">🟢 Past</option>
+    </select>
+    <button class="add-btn" onclick="add()">+</button>
+  </div>
+
+  <div class="filters">
+    <button class="flt active" onclick="setF('all',this)">Barchasi</button>
+    <button class="flt" onclick="setF('active',this)">Faol</button>
+    <button class="flt" onclick="setF('done',this)">Bajarildi</button>
+    <button class="clr-btn" onclick="clearDone()">✕ O'chir</button>
+  </div>
+
+  <div class="list" id="list"></div>
+</div>
+
+<script>
+let todos = JSON.parse(localStorage.getItem('todos2') || '[]'), filter = 'all';
+const save = () => localStorage.setItem('todos2', JSON.stringify(todos));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function add() {
+  const inp = document.getElementById('inp'), t = inp.value.trim();
+  if (!t) { inp.focus(); return; }
+  todos.unshift({ id: Date.now(), text: t, priority: document.getElementById('pri').value, done: false, date: new Date().toLocaleDateString('uz-UZ') });
+  save(); inp.value = ''; render(); inp.focus();
+}
+
+function toggle(id) { const t = todos.find(t => t.id === id); if (t) { t.done = !t.done; save(); render(); } }
+function del(id) { todos = todos.filter(t => t.id !== id); save(); render(); }
+function clearDone() { todos = todos.filter(t => !t.done); save(); render(); }
+function setF(f, btn) { filter = f; document.querySelectorAll('.flt').forEach(b => b.classList.remove('active')); btn.classList.add('active'); render(); }
+
+function render() {
+  const list = document.getElementById('list');
+  let fl = filter === 'all' ? todos : filter === 'done' ? todos.filter(t => t.done) : todos.filter(t => !t.done);
+  document.getElementById('s-all').textContent = todos.length;
+  document.getElementById('s-act').textContent = todos.filter(t => !t.done).length;
+  document.getElementById('s-dn').textContent = todos.filter(t => t.done).length;
+
+  if (!fl.length) {
+    list.innerHTML = `<div class="empty"><div class="ei">${filter === 'done' ? '🎉' : '📝'}</div><p>${filter === 'done' ? "Hali bajarilgan yo'q" : "Ro'yxat bo'sh"}</p></div>`;
+    return;
+  }
+
+  list.innerHTML = fl.map(t => `
+    <div class="item${t.done ? ' done' : ''}">
+      <button class="chk" onclick="toggle(${t.id})">${t.done ? '✓' : ''}</button>
+      <div class="icontent">
+        <div class="itxt">${esc(t.text)}</div>
+        <div class="imeta">
+          <span class="pbadge p${t.priority[0]}">${t.priority === 'high' ? '🔴 Yuqori' : t.priority === 'medium' ? '🟡 O\'rta' : '🟢 Past'}</span>
+          <span class="idate">${t.date}</span>
+        </div>
+      </div>
+      <button class="del" onclick="del(${t.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function toggleTheme() {
+  const h = document.documentElement, dark = h.getAttribute('data-theme') === 'dark';
+  h.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('tbtn').textContent = dark ? '🌙 Dark' : '☀ Light';
+  localStorage.setItem('theme', dark ? 'light' : 'dark');
+}
+const t = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', t);
+document.getElementById('tbtn').textContent = t === 'light' ? '🌙 Dark' : '☀ Light';
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulyator</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: #222;
+    --text: #efefef;
+    --muted: #555;
+    --accent: #e8ff00;
+  }
+  [data-theme="light"] {
+    --bg: #f7f5f0;
+    --surface: #fff;
+    --surface2: #f0ede8;
+    --border: #e0ddd6;
+    --text: #111;
+    --muted: #aaa;
+    --accent: #111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background .3s, color .3s;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .back {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color .2s;
+  }
+  .back:hover { color: var(--text); }
+
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .theme-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    transition: all .2s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--text); }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .calc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    width: 300px;
+  }
+
+  .display {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 20px 18px 16px;
+    margin-bottom: 16px;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .expr {
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 16px;
+    margin-bottom: 4px;
+  }
+
+  .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    word-break: break-all;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .btn {
+    height: 62px;
+    border-radius: 10px;
+    border: none;
+    background: var(--surface2);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .12s, opacity .12s;
+  }
+  .btn:hover { opacity: .8; }
+  .btn:active { transform: scale(.93); }
+
+  .btn-op { color: var(--accent); }
+  .btn-clr { color: #ff5555; }
+  .btn-del { color: #ff9944; }
+  .btn-eq {
+    background: var(--accent);
+    color: #000;
+  }
+  [data-theme="light"] .btn-eq { color: #fff; background: #111; }
+
+  .span2 { grid-column: span 2; }
+  .zero { text-align: left; padding-left: 22px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="back">← Orqaga</a>
+  <div class="page-title">Kalkulyator</div>
+  <button class="theme-btn" onclick="toggleTheme()" id="tbtn">☀ Light</button>
+</header>
+
+<main>
+  <div class="calc">
+    <div class="display">
+      <div class="expr" id="expr"></div>
+      <div class="num" id="disp">0</div>
+    </div>
+    <div class="grid">
+      <button class="btn btn-clr" onclick="p('C')">C</button>
+      <button class="btn btn-del" onclick="p('⌫')">⌫</button>
+      <button class="btn btn-op" onclick="p('%')">%</button>
+      <button class="btn btn-op" onclick="p('/')">÷</button>
+
+      <button class="btn" onclick="p('7')">7</button>
+      <button class="btn" onclick="p('8')">8</button>
+      <button class="btn" onclick="p('9')">9</button>
+      <button class="btn btn-op" onclick="p('*')">×</button>
+
+      <button class="btn" onclick="p('4')">4</button>
+      <button class="btn" onclick="p('5')">5</button>
+      <button class="btn" onclick="p('6')">6</button>
+      <button class="btn btn-op" onclick="p('-')">−</button>
+
+      <button class="btn" onclick="p('1')">1</button>
+      <button class="btn" onclick="p('2')">2</button>
+      <button class="btn" onclick="p('3')">3</button>
+      <button class="btn btn-op" onclick="p('+')">+</button>
+
+      <button class="btn span2 zero" onclick="p('0')">0</button>
+      <button class="btn" onclick="p('.')">.</button>
+      <button class="btn btn-eq" onclick="p('=')">=</button>
+    </div>
+  </div>
+</main>
+
+<script>
+let cur = '0', expr = '', reset = false;
+
+function upd() {
+  const el = document.getElementById('disp');
+  el.textContent = cur;
+  el.style.fontSize = cur.length > 12 ? '28px' : cur.length > 9 ? '36px' : '48px';
+  document.getElementById('expr').textContent = expr;
+}
+
+function p(b) {
+  const nums = '0123456789', ops = '+-*/';
+  if (b === 'C') { cur = '0'; expr = ''; reset = false; }
+  else if (b === '⌫') { if (reset) { cur = '0'; reset = false; } else cur = cur.length > 1 ? cur.slice(0, -1) : '0'; }
+  else if (b === '%') { cur = String(parseFloat(cur) / 100); reset = true; }
+  else if (nums.includes(b)) { if (reset) { cur = b; reset = false; } else cur = cur === '0' ? b : cur + b; }
+  else if (b === '.') { if (reset) { cur = '0.'; reset = false; } else if (!cur.includes('.')) cur += '.'; }
+  else if (ops.includes(b)) { expr = cur + ' ' + (b === '*' ? '×' : b === '/' ? '÷' : b); reset = true; }
+  else if (b === '=') {
+    if (!expr) return;
+    const raw = expr.replace('×', '*').replace('÷', '/');
+    const [n, op] = raw.split(' ');
+    try {
+      const res = eval(n + op + cur);
+      expr = raw + ' ' + cur + ' =';
+      cur = String(parseFloat(res.toFixed(10)));
+      reset = true;
+    } catch { cur = 'Xato'; reset = true; }
+  }
+  upd();
+}
+
+document.addEventListener('keydown', e => {
+  if ('0123456789'.includes(e.key)) p(e.key);
+  else if ('+-*/'.includes(e.key)) p(e.key);
+  else if (e.key === 'Enter' || e.key === '=') p('=');
+  else if (e.key === 'Backspace') p('⌫');
+  else if (e.key === 'Escape') p('C');
+  else if (e.key === '.') p('.');
+});
+
+function toggleTheme() {
+  const h = document.documentElement, dark = h.getAttribute('data-theme') === 'dark';
+  h.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('tbtn').textContent = dark ? '🌙 Dark' : '☀ Light';
+  localStorage.setItem('theme', dark ? 'light' : 'dark');
+}
+const t = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', t);
+document.getElementById('tbtn').textContent = t === 'light' ? '🌙 Dark' : '☀ Light';
+</script>
+</body>
+</html>

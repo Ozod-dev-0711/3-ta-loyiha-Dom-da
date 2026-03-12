@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontaktlar</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: #222;
+    --text: #efefef;
+    --muted: #555;
+    --accent: #e8ff00;
+    --overlay: rgba(0,0,0,.7);
+  }
+  [data-theme="light"] {
+    --bg: #f7f5f0;
+    --surface: #fff;
+    --surface2: #f0ede8;
+    --border: #e0ddd6;
+    --text: #111;
+    --muted: #aaa;
+    --accent: #111;
+    --overlay: rgba(0,0,0,.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .3s, color .3s;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+  }
+
+  .back { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .back:hover { color: var(--text); }
+  .page-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+  .theme-btn {
+    background: none; border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 14px; cursor: pointer; font-size: 12px; color: var(--muted);
+    font-family: 'Inter', sans-serif; transition: all .2s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--text); }
+
+  .container { max-width: 600px; margin: 0 auto; padding: 28px 24px; }
+
+  .abar { display: flex; gap: 10px; margin-bottom: 8px; }
+
+  .srch {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .srch::placeholder { color: var(--muted); }
+  .srch:focus { border-color: var(--accent); }
+
+  .new-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity .2s;
+  }
+  [data-theme="light"] .new-btn { background: #111; color: #fff; }
+  .new-btn:hover { opacity: .85; }
+
+  .stat-row {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 0 2px;
+  }
+
+  .grp {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 2px 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .crd {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color .2s;
+    margin-bottom: 8px;
+    animation: fadeIn .2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .crd:hover { border-color: var(--accent); }
+  [data-theme="light"] .crd:hover { border-color: #111; }
+
+  .av {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .cinfo { flex: 1; min-width: 0; }
+  .cname { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .cphone { font-size: 12px; color: var(--muted); }
+  .cemail { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .cacts { display: flex; gap: 6px; opacity: 0; transition: opacity .2s; }
+  .crd:hover .cacts { opacity: 1; }
+
+  .act {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+  }
+  .act:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+  [data-theme="light"] .act:hover { background: #111; color: #fff; border-color: #111; }
+  .act.del:hover { background: #ff5555; color: #fff; border-color: #ff5555; }
+
+  .empty { text-align: center; padding: 64px 0; color: var(--muted); }
+  .empty .ei { font-size: 48px; margin-bottom: 12px; }
+  .empty p { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+
+  /* MODAL */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px;
+    animation: mIn .25s cubic-bezier(.34, 1.56, .64, 1);
+    box-shadow: 0 32px 64px rgba(0,0,0,.5);
+  }
+  @keyframes mIn { from { opacity: 0; transform: scale(.92) translateY(20px); } to { opacity: 1; transform: none; } }
+
+  .mtitle {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+
+  .mfield { margin-bottom: 14px; }
+
+  .mlabel {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .minp {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .minp::placeholder { color: var(--muted); }
+  .minp:focus { border-color: var(--accent); }
+
+  .mbtns { display: flex; gap: 10px; margin-top: 20px; }
+
+  .save {
+    flex: 1;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  [data-theme="light"] .save { background: #111; color: #fff; }
+  .save:hover { opacity: .85; }
+
+  .cancel {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .cancel:hover { border-color: var(--text); color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="back">← Orqaga</a>
+  <div class="page-title">Kontaktlar</div>
+  <button class="theme-btn" onclick="toggleTheme()" id="tbtn">☀ Light</button>
+</header>
+
+<div class="container">
+  <div class="abar">
+    <input type="text" class="srch" id="srch" placeholder="🔍  Ism, telefon yoki email..." oninput="render()">
+    <button class="new-btn" onclick="openModal()">+ Yangi</button>
+  </div>
+  <div class="stat-row" id="st"></div>
+  <div id="grid"></div>
+</div>
+
+<div class="overlay" id="ov" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="mtitle" id="mtitle">Yangi kontakt</div>
+    <div class="mfield"><label class="mlabel">Ism *</label><input type="text" class="minp" id="fn" placeholder="To'liq ism"></div>
+    <div class="mfield"><label class="mlabel">Telefon *</label><input type="tel" class="minp" id="fp" placeholder="+998 XX XXX XX XX"></div>
+    <div class="mfield"><label class="mlabel">Email</label><input type="email" class="minp" id="fe" placeholder="email@mail.com"></div>
+    <div class="mfield"><label class="mlabel">Guruh</label><input type="text" class="minp" id="fg" placeholder="Oila, Ish, Do'stlar..."></div>
+    <div class="mbtns">
+      <button class="cancel" onclick="closeModal()">Bekor</button>
+      <button class="save" onclick="saveContact()">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let contacts = JSON.parse(localStorage.getItem('contacts2') || '[]'), editId = null;
+const save = () => localStorage.setItem('contacts2', JSON.stringify(contacts));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const PALETTES = [
+  ['#ff5c00','#000'],['#e8ff00','#000'],['#00d4ff','#000'],
+  ['#ff4488','#fff'],['#9944ff','#fff'],['#00e676','#000']
+];
+const pal = name => { let s = 0; for (const c of name) s += c.charCodeAt(0); return PALETTES[s % PALETTES.length]; };
+
+function openModal(id = null) {
+  editId = id;
+  const c = id ? contacts.find(c => c.id === id) : null;
+  ['fn','fp','fe','fg'].forEach((f, i) => document.getElementById(f).value = c ? [c.name, c.phone, c.email || '', c.group || ''][i] : '');
+  document.getElementById('mtitle').textContent = c ? 'Tahrirlash' : 'Yangi kontakt';
+  document.getElementById('ov').classList.add('open');
+  setTimeout(() => document.getElementById('fn').focus(), 80);
+}
+
+function closeModal() { document.getElementById('ov').classList.remove('open'); editId = null; }
+
+function saveContact() {
+  const name = document.getElementById('fn').value.trim();
+  const phone = document.getElementById('fp').value.trim();
+  if (!name || !phone) {
+    const el = document.getElementById(name ? 'fp' : 'fn');
+    el.style.borderColor = '#ff5555'; setTimeout(() => el.style.borderColor = '', 1400);
+    return;
+  }
+  const data = { name, phone, email: document.getElementById('fe').value.trim(), group: document.getElementById('fg').value.trim() || 'Umumiy' };
+  if (editId) { const i = contacts.findIndex(c => c.id === editId); contacts[i] = { ...contacts[i], ...data }; }
+  else contacts.unshift({ ...data, id: Date.now() });
+  save(); closeModal(); render();
+}
+
+function delContact(id) { contacts = contacts.filter(c => c.id !== id); save(); render(); }
+
+function render() {
+  const grid = document.getElementById('grid');
+  const q = document.getElementById('srch').value.toLowerCase();
+  let fl = contacts.filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q) || (c.email && c.email.toLowerCase().includes(q)));
+  document.getElementById('st').innerHTML = `${contacts.length} ta kontakt`;
+
+  if (!fl.length) {
+    grid.innerHTML = `<div class="empty"><div class="ei">${q ? '🔍' : '📒'}</div><p>${q ? 'Topilmadi' : "Kontakt yo'q"}</p></div>`;
+    return;
+  }
+
+  fl.sort((a, b) => a.name.localeCompare(b.name, 'uz'));
+  const grouped = {};
+  fl.forEach(c => { const k = c.group || c.name[0].toUpperCase(); if (!grouped[k]) grouped[k] = []; grouped[k].push(c); });
+
+  let html = '';
+  for (const key of Object.keys(grouped).sort()) {
+    html += `<div class="grp">${key}</div>`;
+    for (const c of grouped[key]) {
+      const [bg, fg] = pal(c.name);
+      html += `
+        <div class="crd" onclick="openModal(${c.id})">
+          <div class="av" style="background:${bg};color:${fg}">${c.name.slice(0, 2).toUpperCase()}</div>
+          <div class="cinfo">
+            <div class="cname">${esc(c.name)}</div>
+            <div class="cphone">${esc(c.phone)}</div>
+            ${c.email ? `<div class="cemail">${esc(c.email)}</div>` : ''}
+          </div>
+          <div class="cacts" onclick="event.stopPropagation()">
+            <button class="act" onclick="location.href='tel:${c.phone}'" title="Qo'ng'iroq">📞</button>
+            <button class="act del" onclick="delContact(${c.id})" title="O'chirish">✕</button>
+          </div>
+        </div>`;
+    }
+  }
+  grid.innerHTML = html;
+}
+
+function toggleTheme() {
+  const h = document.documentElement, dark = h.getAttribute('data-theme') === 'dark';
+  h.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('tbtn').textContent = dark ? '🌙 Dark' : '☀ Light';
+  localStorage.setItem('theme', dark ? 'light' : 'dark');
+}
+const t = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', t);
+document.getElementById('tbtn').textContent = t === 'light' ? '🌙 Dark' : '☀ Light';
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --border: #222;
+    --text: #efefef;
+    --muted: #555;
+    --accent: #e8ff00;
+  }
+  [data-theme="light"] {
+    --bg: #f7f5f0;
+    --surface: #fff;
+    --border: #e0ddd6;
+    --text: #111;
+    --muted: #999;
+    --accent: #111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background .3s, color .3s;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .theme-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    transition: all .2s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--text); }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 40px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(56px, 10vw, 100px);
+    font-weight: 800;
+    line-height: .92;
+    letter-spacing: -3px;
+    margin-bottom: 28px;
+  }
+
+  h1 .hi { color: var(--accent); }
+  [data-theme="dark"] h1 .hi { -webkit-text-stroke: 1px var(--accent); }
+
+  .sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 360px;
+    margin-bottom: 60px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color .2s, transform .25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+  .card-emoji { font-size: 28px; }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .card-link {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 20px 24px; }
+    main { padding: 40px 24px; }
+    .cards { grid-template-columns: 1fr; }
+    h1 { letter-spacing: -2px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">My<span>App</span></div>
+  <button class="theme-btn" onclick="toggleTheme()" id="tbtn">☀ Light</button>
+</header>
+
+<main>
+  <p class="hero-label">v2.0 — Tayyor</p>
+  <h1>Sizning<br><span class="hi">Ilovangiz</span></h1>
+  <p class="sub">Kalkulyator, vazifalar va kontaktlar — barchasi bir joyda, tez va qulay.</p>
+
+  <div class="cards">
+    <a class="card" href="calculator.html">
+      <div class="card-emoji">🧮</div>
+      <div class="card-title">Kalkulyator</div>
+      <div class="card-desc">Tez va aniq hisob-kitob. Klaviatura ham ishlaydi.</div>
+      <div class="card-link">Ochish →</div>
+    </a>
+    <a class="card" href="todo.html">
+      <div class="card-emoji">✅</div>
+      <div class="card-title">Todo List</div>
+      <div class="card-desc">Vazifalarni prioritet bilan boshqaring. Avtomatik saqlanadi.</div>
+      <div class="card-link">Ochish →</div>
+    </a>
+    <a class="card" href="contacts.html">
+      <div class="card-emoji">📒</div>
+      <div class="card-title">Kontaktlar</div>
+      <div class="card-desc">Raqam va emaillarni saqlang, qidiring, tahrirlang.</div>
+      <div class="card-link">Ochish →</div>
+    </a>
+  </div>
+</main>
+
+<script>
+function toggleTheme() {
+  const h = document.documentElement;
+  const dark = h.getAttribute('data-theme') === 'dark';
+  h.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('tbtn').textContent = dark ? '🌙 Dark' : '☀ Light';
+  localStorage.setItem('theme', dark ? 'light' : 'dark');
+}
+const t = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', t);
+document.getElementById('tbtn').textContent = t === 'light' ? '🌙 Dark' : '☀ Light';
+</script>
+</body>
+</html>
